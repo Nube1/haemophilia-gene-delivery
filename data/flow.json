@@ -1,0 +1,26 @@
+{
+ "queries": 7,
+ "hit_instances": 370,
+ "duplicates": 7,
+ "screened": 363,
+ "included": 132,
+ "excluded": 231,
+ "by_reason": {
+  "E1": 153,
+  "E2": 35,
+  "E4": 6,
+  "E3": 13,
+  "E1b": 22,
+  "E5": 2
+ },
+ "included_by_platform": {
+  "AAV": 120,
+  "LNP": 15
+ },
+ "zero_hit_platforms": [
+  "VLP",
+  "PVNP",
+  "DIP",
+  "ISV"
+ ]
+}
