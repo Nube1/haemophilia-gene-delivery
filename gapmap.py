@@ -22,20 +22,21 @@ general = [5, 4, 3, 2, 2, 1, 0]
 haemA   = [5, 2, 0, 0, 0, 0, 0]
 
 # evidence types; 1 = identified, 0 = not identified, -1 = not scored
-checks = ["FVIII cargo loaded", "Functional FVIII secreted", "Human FVIII expression",
-          "Registered trial", "Repeat-dose immunogenicity", "Haemophilia A cost of goods"]
+checks = ["FVIII cargo loaded", "Functional FVIII secreted", "Delivery to LSECs",
+          "Human FVIII expression", "Registered trial", "Repeat-dose immunogenicity",
+          "Haemophilia A cost of goods"]
 grid = [
-    [1, 1, 1, 1, 1, 0],          # AAV
-    [1, 1, 0, 0, 1, 0],          # LNP
-    [0, 0, 0, 0, 0, 0],          # VLP
-    [0, 0, 0, 0, 0, 0],          # EV
-    [0, 0, 0, 0, 0, 0],          # PVNP
-    [-1, -1, -1, -1, -1, -1],    # DIP
-    [-1, -1, -1, -1, -1, -1],    # ISV
+    [1, 1, 0, 1, 1, 1, 0],             # AAV: hepatocyte, not LSEC
+    [1, 1, 1, 0, 0, 1, 0],             # LNP: LSEC correction, Chen 2024
+    [0, 0, 0, 0, 0, 0, 0],             # VLP
+    [0, 0, 0, 0, 0, 0, 0],             # EV
+    [0, 0, 0, 0, 0, 0, 0],             # PVNP
+    [-1, -1, -1, -1, -1, -1, -1],      # DIP
+    [-1, -1, -1, -1, -1, -1, -1],      # ISV
 ]
 
 fig, (axL, axR) = plt.subplots(
-    1, 2, figsize=(13.2, 4.8), gridspec_kw={"width_ratios": [1.15, 1]})
+    1, 2, figsize=(14.4, 4.8), gridspec_kw={"width_ratios": [1.0, 1.1]})
 
 # ---- left panel: furthest stage reached
 h = 0.34
