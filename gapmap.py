@@ -5,6 +5,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch, Rectangle
+from matplotlib.lines import Line2D
 
 plt.rcParams.update({
     "font.family": "serif", "font.serif": ["DejaVu Serif"], "font.size": 10,
@@ -51,6 +52,15 @@ axL.plot(haemA[1], y_lnp - h / 2, marker="v", color="black", markersize=6,
          clip_on=False, zorder=5)
 axL.annotate("part hybrid with AAV", xy=(haemA[1], y_lnp - h / 2),
              xytext=(haemA[1] + 0.22, y_lnp - h / 2), fontsize=8.5, va="center")
+# open circles mark adjacent evidence that does not qualify for the score
+# EV: intrinsic haemostatic activity in a haemophilia A model (Zhang 2022)
+# ISV: vaccine and chimeric-virus literature, which is not cargo delivery
+for idx, band in ((3, -1), (6, 1)):
+    y = len(platforms) - 1 - idx
+    axL.plot(0.06, y + band * h / 2, marker="o", markerfacecolor="white",
+             markeredgecolor="black", markersize=7, markeredgewidth=0.9,
+             linestyle="none", zorder=6, clip_on=False)
+
 axL.set_yticks(range(len(platforms)))
 axL.set_yticklabels(platforms[::-1])
 axL.set_xticks(range(len(stages)))
@@ -65,7 +75,9 @@ for sp in ("top", "right"):
 axL.legend(handles=[
     Patch(facecolor=LIGHT, edgecolor="black", hatch="//",
           label="Any indication (exemplar, unscreened)"),
-    Patch(facecolor=DARK, edgecolor="black", label="Haemophilia A (screened)")],
+    Patch(facecolor=DARK, edgecolor="black", label="Haemophilia A (screened)"),
+    Line2D([], [], marker="o", markerfacecolor="white", markeredgecolor="black",
+           markersize=7, linestyle="none", label="Adjacent evidence, not scored")],
     loc="lower right", frameon=False, fontsize=8.5,
     bbox_to_anchor=(1.0, -0.02))
 
