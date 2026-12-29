@@ -19,7 +19,7 @@ stages = ["No\nevidence", "In vitro", "Animal\nmodel", "Early\nclinical",
 platforms = ["AAV vectors", "Lipid nanoparticles", "Virus-like particles",
              "Extracellular vesicles", "Plant virus nanoparticles",
              "Defective interfering particles", "Insect-specific viruses"]
-general = [5, 4, 3, 2, 2, 1, 0]
+general = [5, 4, 3, 2, 2, 0, 0]
 haemA   = [5, 2, 0, 0, 0, 0, 0]
 
 # evidence types; 1 = identified, 0 = not identified, -1 = not scored
@@ -54,8 +54,9 @@ axL.annotate("part hybrid with AAV", xy=(haemA[1], y_lnp - h / 2),
              xytext=(haemA[1] + 0.22, y_lnp - h / 2), fontsize=8.5, va="center")
 # open circles mark adjacent evidence that does not qualify for the score
 # EV: intrinsic haemostatic activity in a haemophilia A model (Zhang 2022)
+# DIP: antiviral interference, which is a different evidence class
 # ISV: vaccine and chimeric-virus literature, which is not cargo delivery
-for idx, band in ((3, -1), (6, 1)):
+for idx, band in ((3, -1), (5, 1), (6, 1)):
     y = len(platforms) - 1 - idx
     axL.plot(0.06, y + band * h / 2, marker="o", markerfacecolor="white",
              markeredgecolor="black", markersize=7, markeredgewidth=0.9,
