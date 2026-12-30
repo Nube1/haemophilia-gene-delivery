@@ -26,7 +26,7 @@ platforms = ["AAV vectors", "In vivo lentiviral vectors", "Lipid nanoparticles",
              "Virus-like particles", "Extracellular vesicles",
              "Plant virus nanoparticles", "Defective interfering particles",
              "Insect-specific viruses"]
-haemA = [5, 2, 2, 0, 0, 0, 0, 0]
+haemA = [5, 2, 2, 0, 2, 0, 0, 0]
 
 checks = ["FVIII cargo loaded", "Functional FVIII secreted", "Delivery to LSECs",
           "Human FVIII expression", "Registered trial", "Repeat-dose immunogenicity",
@@ -37,7 +37,7 @@ grid = [
     [1, 1, 1, 0, 1, 0, 0],        # in vivo LV: LSEC, NHP, 4 registrations
     [1, 1, 1, 0, 0, 1, 0],        # LNP
     [0, 0, 0, 0, 0, 0, 0],        # VLP
-    [0, 0, 0, 0, 0, 0, 0],        # EV
+    [1, 0, 0, 0, 0, 0, 0],        # EV: PEV-LS@FVIII protein cargo, joint-targeted
     [0, 0, 0, 0, 0, 0, 0],        # PVNP
     [-1, -1, -1, -1, -1, -1, -1], # DIP
     [-1, -1, -1, -1, -1, -1, -1], # ISV
@@ -59,6 +59,13 @@ axL.plot(haemA[1], y_lv, marker="s", color="black", markersize=6,
 axL.annotate("mice, dogs, non-human primates", xy=(haemA[1], y_lv),
              xytext=(haemA[1] + 0.22, y_lv), fontsize=8.5, va="center")
 
+# EV bar: protein cargo to a joint, not circulating FVIII
+y_ev = len(platforms) - 1 - 4
+axL.plot(haemA[4], y_ev, marker="D", color="black", markersize=5,
+         clip_on=False, zorder=5)
+axL.annotate("FVIII protein to a joint, not circulating FVIII", xy=(haemA[4], y_ev),
+             xytext=(haemA[4] + 0.22, y_ev), fontsize=8.5, va="center")
+
 # hybrid flag on the LNP bar
 y_lnp = len(platforms) - 1 - 2
 axL.plot(haemA[2], y_lnp, marker="v", color="black", markersize=6,
@@ -70,7 +77,7 @@ axL.annotate("part hybrid with AAV", xy=(haemA[2], y_lnp),
 # EV: intrinsic haemostatic activity and non-FVIII vesicle cargo
 # DIP: antiviral interference, a different evidence class
 # ISV: vaccine and chimeric-virus literature, not cargo delivery
-for idx in (4, 6, 7):
+for idx in (6, 7):
     y = len(platforms) - 1 - idx
     axL.plot(0.06, y, marker="o", markerfacecolor="white",
              markeredgecolor="black", markersize=7, markeredgewidth=0.9,

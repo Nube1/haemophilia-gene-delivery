@@ -17,7 +17,7 @@ plt.rcParams.update({"font.family": "serif", "font.serif": ["DejaVu Serif"],
                      "font.size": 9, "savefig.dpi": 300, "savefig.bbox": "tight"})
 f = json.load(open("data/flow.json"))
 r = f["by_reason"]
-a, b = f["strand_primary"], f["strand_lentiviral"]
+a, b, c = f["strand_primary"], f["strand_lentiviral"], f["strand_peer_review"]
 
 fig, ax = plt.subplots(figsize=(11.6, 7.0))
 ax.set_xlim(0, 13.4)
@@ -66,6 +66,10 @@ centred(4.2, 6.6, 3.5, 0.75, [f"New unique n = {b['new_unique']}"], size=8.8,
 centred(0.3, 5.1, 7.4, 0.9,
         [f"Unique records screened (n = {f['screened']})",
          "one reviewer, no independent duplicate screening"], size=8.8)
+centred(8.2, 1.25, 5.0, 1.05, [
+    "Identified from peer review",
+    f"absent from both databases (n = {c['records']})",
+    "meets the eligibility criteria"], size=8.8, dashed=True)
 
 centred(0.3, 2.1, 7.4, 0.9,
         [f"Studies meeting the eligibility criteria (n = {f['included']})"],
@@ -75,12 +79,12 @@ box(0.3, 0.4, 7.4, 1.35)
 ax.text(4.0, 1.5, "Included by platform query", ha="center", fontsize=8.8)
 inc = f["included_by_platform"]
 ax.text(4.0, 1.12, f"AAV {inc['AAV']}      in vivo LV {inc['LV']}      "
-                   f"LNP {inc['LNP']}", ha="center", fontsize=8.8)
-ax.text(4.0, 0.72, "VLP 0      EV 0      PVNP 0      DIP 0      ISV 0",
+                   f"LNP {inc['LNP']}      EV {inc['EV']}", ha="center", fontsize=8.8)
+ax.text(4.0, 0.72, "VLP 0      PVNP 0      DIP 0      ISV 0",
         ha="center", fontsize=8.8)
 
 # ---- exclusion panel
-ex_x, ex_y, ex_w, ex_h = 8.2, 2.6, 5.0, 4.3
+ex_x, ex_y, ex_w, ex_h = 8.2, 3.35, 5.0, 3.55
 box(ex_x, ex_y, ex_w, ex_h, shade="0.95")
 ax.text(ex_x + ex_w / 2, ex_y + ex_h - 0.33,
         f"Records excluded (n = {f['excluded']})", ha="center", fontsize=8.8)
@@ -95,9 +99,9 @@ y = ex_y + ex_h - 0.85
 for label, n in items:
     ax.text(ex_x + 0.22, y, label, ha="left", va="center", fontsize=8.2)
     ax.text(ex_x + ex_w - 0.22, y, str(n), ha="right", va="center", fontsize=8.2)
-    y -= 0.47
+    y -= 0.42
 
-ax.text(ex_x, ex_y - 0.55,
+ax.text(ex_x, ex_y - 0.42,
         "One record counted under \u201cplatform outside the scope\u201d at first pass\n"
         "is included here: the lentiviral study in non-human primates.",
         ha="left", va="center", fontsize=7.8, style="italic")
@@ -110,6 +114,7 @@ arrow(2.05, 6.6, 2.05, 6.05)
 arrow(5.95, 6.6, 5.95, 6.05)
 arrow(4.0, 5.1, 4.0, 3.05)
 arrow(4.0, 2.1, 4.0, 1.78)
+arrow(8.2, 1.95, 7.7, 2.4)
 arrow(7.7, 4.75, 8.2, 4.75)
 ax.text(7.95, 4.9, "excluded", fontsize=8.2, ha="center")
 

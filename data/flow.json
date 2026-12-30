@@ -15,8 +15,14 @@
   "included": 13,
   "date": "2026-12-30"
  },
+ "strand_peer_review": {
+  "records": 1,
+  "included": 1,
+  "note": "Wang et al. 2024, indexed in neither PubMed nor Europe PMC",
+  "date": "2026-12-31"
+ },
  "screened": 475,
- "included": 145,
+ "included": 146,
  "excluded": 330,
  "by_reason": {
   "E1": 185,
@@ -30,7 +36,13 @@
  "included_by_platform": {
   "AAV": 120,
   "LV": 13,
-  "LNP": 15
+  "LNP": 15,
+  "EV": 1
  },
- "zero_hit_platforms": ["VLP", "PVNP", "DIP", "ISV"]
+ "zero_hit_platforms": [
+  "VLP",
+  "PVNP",
+  "DIP",
+  "ISV"
+ ]
 }
