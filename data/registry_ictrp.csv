@@ -1,0 +1,4 @@
+query,registries_covered,records,note,retrieved
+hemophilia AND lentiviral,"WHO ICTRP: ChiCTR, CTIS, EU-CTR, CTRI, jRCT, ClinicalTrials.gov and 15 others",5,"all five carry NCT identifiers; all are ex vivo haematopoietic stem cell gene therapy or a factor IX study, none is in vivo lentiviral delivery",2026-12-31
+hemophilia AND nanoparticle,"WHO ICTRP, as above",0,,2026-12-31
+hemophilia AND vesicle,"WHO ICTRP, as above",0,,2026-12-31

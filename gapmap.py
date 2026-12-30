@@ -34,7 +34,7 @@ checks = ["FVIII cargo loaded", "Functional FVIII secreted", "Delivery to LSECs"
 # 1 = identified, 0 = not identified, -1 = not scored
 grid = [
     [1, 1, 0, 1, 1, 1, 0],        # AAV: hepatocyte, not LSEC
-    [1, 1, 1, 0, 1, 0, 0],        # in vivo LV: LSEC, NHP, 4 registrations
+    [1, 1, 1, 0, 0, 0, 0],        # in vivo LV: LSEC, NHP; registrations are ex vivo, not in vivo
     [1, 1, 1, 0, 0, 1, 0],        # LNP
     [0, 0, 0, 0, 0, 0, 0],        # VLP
     [1, 0, 0, 0, 0, 0, 0],        # EV: PEV-LS@FVIII protein cargo, joint-targeted
