@@ -1,6 +1,12 @@
-"""Figure 4: two-panel evidence-gap map. Left, furthest stage reached.
-Right, which evidence types are missing. Greyscale-safe: every distinction
-carried twice, by shade and by hatch or glyph."""
+"""Evidence identified by route. Left, furthest stage reached for haemophilia A.
+Right, which evidence types were identified. Greyscale-safe: every distinction
+carried twice, by shade and by hatch or glyph.
+
+Revision, December 2026. In vivo lentiviral vectors added as a route. The
+any-indication series is removed from panel a: those bars rested on cited
+exemplars from pools that were not screened, and a convenience sample should
+not be rendered as an ordinal stage beside a screened one.
+"""
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -16,49 +22,57 @@ LIGHT, DARK, MID = "#c8c8c8", "#4d4d4d", "#8c8c8c"
 
 stages = ["No\nevidence", "In vitro", "Animal\nmodel", "Early\nclinical",
           "Approved,\nother use", "Approved,\nhaem A"]
-platforms = ["AAV vectors", "Lipid nanoparticles", "Virus-like particles",
-             "Extracellular vesicles", "Plant virus nanoparticles",
-             "Defective interfering particles", "Insect-specific viruses"]
-general = [5, 4, 3, 2, 2, 0, 0]
-haemA   = [5, 2, 0, 0, 0, 0, 0]
+platforms = ["AAV vectors", "In vivo lentiviral vectors", "Lipid nanoparticles",
+             "Virus-like particles", "Extracellular vesicles",
+             "Plant virus nanoparticles", "Defective interfering particles",
+             "Insect-specific viruses"]
+haemA = [5, 2, 2, 0, 0, 0, 0, 0]
 
-# evidence types; 1 = identified, 0 = not identified, -1 = not scored
 checks = ["FVIII cargo loaded", "Functional FVIII secreted", "Delivery to LSECs",
           "Human FVIII expression", "Registered trial", "Repeat-dose immunogenicity",
           "Haemophilia A cost of goods"]
+# 1 = identified, 0 = not identified, -1 = not scored
 grid = [
-    [1, 1, 0, 1, 1, 1, 0],             # AAV: hepatocyte, not LSEC
-    [1, 1, 1, 0, 0, 1, 0],             # LNP: LSEC correction, Chen 2024
-    [0, 0, 0, 0, 0, 0, 0],             # VLP
-    [0, 0, 0, 0, 0, 0, 0],             # EV
-    [0, 0, 0, 0, 0, 0, 0],             # PVNP
-    [-1, -1, -1, -1, -1, -1, -1],      # DIP
-    [-1, -1, -1, -1, -1, -1, -1],      # ISV
+    [1, 1, 0, 1, 1, 1, 0],        # AAV: hepatocyte, not LSEC
+    [1, 1, 1, 0, 1, 0, 0],        # in vivo LV: LSEC, NHP, 4 registrations
+    [1, 1, 1, 0, 0, 1, 0],        # LNP
+    [0, 0, 0, 0, 0, 0, 0],        # VLP
+    [0, 0, 0, 0, 0, 0, 0],        # EV
+    [0, 0, 0, 0, 0, 0, 0],        # PVNP
+    [-1, -1, -1, -1, -1, -1, -1], # DIP
+    [-1, -1, -1, -1, -1, -1, -1], # ISV
 ]
 
 fig, (axL, axR) = plt.subplots(
-    1, 2, figsize=(14.4, 4.8), gridspec_kw={"width_ratios": [1.0, 1.1]})
+    1, 2, figsize=(14.4, 5.2), gridspec_kw={"width_ratios": [1.0, 1.1]})
 
-# ---- left panel: furthest stage reached
-h = 0.34
-for i, (g, s) in enumerate(zip(general, haemA)):
+# ---- left panel: furthest stage reached for haemophilia A
+h = 0.46
+for i, s in enumerate(haemA):
     y = len(platforms) - 1 - i
-    axL.barh(y + h / 2, g, height=h, color=LIGHT, edgecolor="black",
-             hatch="//", linewidth=0.8)
-    axL.barh(y - h / 2, s, height=h, color=DARK, edgecolor="black", linewidth=0.8)
-# hybrid flag on the LNP haemophilia A bar
-y_lnp = len(platforms) - 1 - 1
-axL.plot(haemA[1], y_lnp - h / 2, marker="v", color="black", markersize=6,
+    axL.barh(y, s, height=h, color=DARK, edgecolor="black", linewidth=0.8)
+
+# non-human primate marker on the lentiviral bar
+y_lv = len(platforms) - 1 - 1
+axL.plot(haemA[1], y_lv, marker="s", color="black", markersize=6,
          clip_on=False, zorder=5)
-axL.annotate("part hybrid with AAV", xy=(haemA[1], y_lnp - h / 2),
-             xytext=(haemA[1] + 0.22, y_lnp - h / 2), fontsize=8.5, va="center")
+axL.annotate("mice, dogs, non-human primates", xy=(haemA[1], y_lv),
+             xytext=(haemA[1] + 0.22, y_lv), fontsize=8.5, va="center")
+
+# hybrid flag on the LNP bar
+y_lnp = len(platforms) - 1 - 2
+axL.plot(haemA[2], y_lnp, marker="v", color="black", markersize=6,
+         clip_on=False, zorder=5)
+axL.annotate("part hybrid with AAV", xy=(haemA[2], y_lnp),
+             xytext=(haemA[2] + 0.22, y_lnp), fontsize=8.5, va="center")
+
 # open circles mark adjacent evidence that does not qualify for the score
-# EV: intrinsic haemostatic activity in a haemophilia A model (Zhang 2022)
-# DIP: antiviral interference, which is a different evidence class
-# ISV: vaccine and chimeric-virus literature, which is not cargo delivery
-for idx, band in ((3, -1), (5, 1), (6, 1)):
+# EV: intrinsic haemostatic activity and non-FVIII vesicle cargo
+# DIP: antiviral interference, a different evidence class
+# ISV: vaccine and chimeric-virus literature, not cargo delivery
+for idx in (4, 6, 7):
     y = len(platforms) - 1 - idx
-    axL.plot(0.06, y + band * h / 2, marker="o", markerfacecolor="white",
+    axL.plot(0.06, y, marker="o", markerfacecolor="white",
              markeredgecolor="black", markersize=7, markeredgewidth=0.9,
              linestyle="none", zorder=6, clip_on=False)
 
@@ -66,7 +80,7 @@ axL.set_yticks(range(len(platforms)))
 axL.set_yticklabels(platforms[::-1])
 axL.set_xticks(range(len(stages)))
 axL.set_xticklabels(stages, fontsize=9)
-axL.set_xlabel("Furthest stage of evidence reached")
+axL.set_xlabel("Furthest stage of evidence identified for haemophilia A")
 axL.set_xlim(0, 5.2)
 axL.set_title("a. Stage reached", fontsize=11, loc="left")
 axL.grid(axis="x", color="0.85", linewidth=0.6)
@@ -74,15 +88,13 @@ axL.set_axisbelow(True)
 for sp in ("top", "right"):
     axL.spines[sp].set_visible(False)
 axL.legend(handles=[
-    Patch(facecolor=LIGHT, edgecolor="black", hatch="//",
-          label="Any indication (exemplar, unscreened)"),
     Patch(facecolor=DARK, edgecolor="black", label="Haemophilia A (screened)"),
     Line2D([], [], marker="o", markerfacecolor="white", markeredgecolor="black",
            markersize=7, linestyle="none", label="Adjacent evidence, not scored")],
     loc="lower right", frameon=False, fontsize=8.5,
     bbox_to_anchor=(1.0, -0.02))
 
-# ---- right panel: which evidence types are missing
+# ---- right panel: which evidence types were identified
 for i, row in enumerate(grid):
     y = len(platforms) - 1 - i
     for j, v in enumerate(row):
@@ -92,7 +104,7 @@ for i, row in enumerate(grid):
             face, hatch, glyph = "white", None, "\u2013"
         else:
             face, hatch, glyph = LIGHT, "xx", ""
-        axR.add_patch(Rectangle((j - 0.42, y - 0.34), 0.84, 0.68,
+        axR.add_patch(Rectangle((j - 0.42, y - 0.30), 0.84, 0.60,
                                 facecolor=face, edgecolor="black",
                                 hatch=hatch, linewidth=0.8))
         if glyph:
@@ -111,7 +123,7 @@ axR.legend(handles=[
     Patch(facecolor=DARK, edgecolor="black", label="Identified"),
     Patch(facecolor="white", edgecolor="black", label="Not identified (\u2013)"),
     Patch(facecolor=LIGHT, edgecolor="black", hatch="xx", label="Not scored")],
-    loc="upper center", bbox_to_anchor=(0.5, -0.46), ncol=3,
+    loc="upper center", bbox_to_anchor=(0.5, -0.42), ncol=3,
     frameon=False, fontsize=8.5)
 
 fig.savefig("fig_gapmap.png")
