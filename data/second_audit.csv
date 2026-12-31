@@ -1,0 +1,12 @@
+claim,verdict,action
+"Supplement still states LSEC delivery identified for lipid nanoparticles alone",real,"Withdrawn in the supplement; GP64-pseudotyped in vivo lentiviral delivery to those cells named alongside"
+"Results claim in vivo lentiviral is the only non-AAV route with registered human activity",real,"Corrected. The four ClinicalTrials.gov and five WHO registrations are ex vivo or factor IX; no registered in vivo lentiviral trial"
+"Interpretation section reads the registry as movement toward first-in-human",real,"Corrected in the same terms"
+"Dual-screening sample is 19.2 per cent of 475, not 25.1 per cent",real,"Sample redrawn from the verified population; 112 of 450, 24.9 per cent"
+"Supplement states no eligible engineered FVIII delivery report for extracellular vesicles",real,"Corrected; the Wang record is the eligible report and the EV stage is animal model"
+"PRISMA reporting audit still records PubMed only and ClinicalTrials.gov only",real,"Row 7 rewritten with both databases and the registry platform"
+"Supplement states no dedicated economic query was written",real,"Corrected; the query was added at revision and returned 59 records"
+"Residual references to the removed structural annotation",real,"Two in the supplement and one in the manuscript Methods removed"
+"Abstract describes the search as single-database",not upheld,"The sentence is in the limitations and accurately describes the first pass before the revision"
+"Reconstruct the cargo filter so the clinical benchmark passes",adopted,"Split into demonstrated compatibility and remaining limitations, reported as separate columns of Table 1"
+"Screened total of 475 is internally consistent",superseded,"Found to rest on an overlap of 1 record where the true overlap is 26. Screened is 450 and exclusions 305"
