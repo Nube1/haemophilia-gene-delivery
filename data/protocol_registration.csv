@@ -1,0 +1,6 @@
+item,value,date,note
+registry,Open Science Framework (OSF Registries),2026-12-31,"PROSPERO does not accept scoping reviews, so OSF is used."
+template,Generalized Systematic Review Registration Form,2026-12-31,"Van den Akker et al., MetaArXiv, doi g5fj. Applies to scoping reviews."
+draft_url,https://osf.io/registries/drafts/6b35a28b471d43f4c3e6a8c5/review,2026-12-31,"Draft registration, not yet submitted. Private to the account holder until registered."
+duplicate_check,none found,2026-12-31,"OSF searched for an existing registered protocol on haemophilia gene delivery; five records in total for haemophilia gene therapy, none a review protocol."
+status,awaiting two author declarations,2026-12-31,"Funding and Conflicts of interest are blank and required. Everything else is complete. Submission is the author's action."

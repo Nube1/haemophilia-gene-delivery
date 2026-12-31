@@ -1,0 +1,2 @@
+query,count,retrieved,note
+"(hemophilia A[Title/Abstract] OR haemophilia A[Title/Abstract]) AND (""gene therapy""[Title/Abstract] OR valoctocogene[Title/Abstract]) AND (cost[Title/Abstract] OR ""cost-effectiveness""[Title/Abstract] OR economic[Title/Abstract] OR ""value assessment""[Title/Abstract])",59,2026-12-31,"Added at revision. The first pass ran no economic query at all."

@@ -16,25 +16,43 @@ import xml.etree.ElementTree as ET
 
 ESEARCH = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi"
 
-DELIVERY = '("drug delivery" OR "gene therapy" OR "gene delivery")'
-DELIVERY_BROAD = '("drug delivery" OR "gene therapy" OR "gene delivery" OR "therapeutic")'
-HAEM = '("hemophilia" OR "haemophilia" OR "factor VIII")'
+# Blocks as reported in Supplement S1.1. Earlier releases of this file used
+# unfielded terms and a wider indication block, and so did not reproduce the
+# counts printed in the paper. They do now.
+DELIVERY = ('(delivery[Title/Abstract] OR therapeutic*[Title/Abstract] OR '
+            '"gene therapy"[Title/Abstract] OR "gene transfer"[Title/Abstract])')
+DELIVERY_BROAD = DELIVERY
+HAEM = ('("hemophilia A"[Title/Abstract] OR "haemophilia A"[Title/Abstract] OR '
+        '"factor VIII"[Title/Abstract] OR FVIII[Title/Abstract])')
 
 PLATFORMS = [
-    ("AAV vectors", '("adeno-associated virus" OR "adeno-associated viral")', DELIVERY),
-    ("Lipid nanoparticles", '("lipid nanoparticle" OR "lipid nanoparticles")', DELIVERY),
-    ("Virus-like particles", '("virus-like particle" OR "virus-like particles")', DELIVERY),
+    ("AAV vectors",
+     '("adeno-associated virus"[Title/Abstract] OR AAV[Title/Abstract])', DELIVERY),
+    ("Lipid nanoparticles",
+     '("lipid nanoparticle"[Title/Abstract] OR "lipid nanoparticles"[Title/Abstract] '
+     'OR LNP[Title/Abstract] OR LNPs[Title/Abstract])', DELIVERY),
+    ("Lentiviral vectors (in vivo)",
+     '("lentiviral vector"[Title/Abstract] OR "lentiviral vectors"[Title/Abstract] '
+     'OR lentivirus[Title/Abstract] OR lentiviruses[Title/Abstract])', DELIVERY),
+    ("Virus-like particles",
+     '("virus-like particle"[Title/Abstract] OR "virus-like particles"[Title/Abstract] '
+     'OR VLP[Title/Abstract] OR VLPs[Title/Abstract])', DELIVERY),
     ("Extracellular vesicles",
-     '("extracellular vesicle" OR "extracellular vesicles" OR "exosome" OR "exosomes")',
-     DELIVERY),
+     '("extracellular vesicle"[Title/Abstract] OR "extracellular vesicles"[Title/Abstract] '
+     'OR exosome*[Title/Abstract])', DELIVERY),
     ("Plant virus nanoparticles",
-     '("plant virus nanoparticle" OR "plant virus nanoparticles" OR '
-     '"plant viral nanoparticle" OR "plant viral nanoparticles")', DELIVERY),
+     '("plant virus nanoparticle"[Title/Abstract] OR "plant virus nanoparticles"[Title/Abstract] '
+     'OR "plant viral nanoparticle"[Title/Abstract] OR "plant viral nanoparticles"[Title/Abstract])',
+     DELIVERY),
     ("Defective interfering particles",
-     '("defective interfering particle" OR "defective interfering particles")',
+     '("defective interfering particle"[Title/Abstract] OR '
+     '"defective interfering particles"[Title/Abstract] OR '
+     '"defective viral genome"[Title/Abstract] OR "defective viral genomes"[Title/Abstract])',
      DELIVERY_BROAD),
     ("Insect-specific viruses",
-     '("insect-specific virus" OR "insect-specific viruses")', DELIVERY_BROAD),
+     '("insect-specific virus"[Title/Abstract] OR "insect-specific viruses"[Title/Abstract] '
+     'OR "insect-specific flavivirus"[Title/Abstract] OR "insect-specific flaviviruses"[Title/Abstract])',
+     DELIVERY_BROAD),
 ]
 
 
@@ -53,7 +71,7 @@ def main() -> None:
     rows = []
     for name, platform, scope in PLATFORMS:
         qg = f"{platform} AND {scope}"
-        qh = f"{platform} AND {HAEM}"
+        qh = f"{qg} AND {HAEM}"
         cg, ch = count(qg), count(qh)
         time.sleep(0.4)          # stay inside the unauthenticated rate limit
         rows.append({"platform": name, "query_general": qg, "count_general": cg,

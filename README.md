@@ -51,3 +51,39 @@ Published inputs:
 
 `structure_assessment.py` needs access to alphafold.ebi.ac.uk and
 files.rcsb.org, and writes a PyMOL script for the structural panel.
+
+## Revision, December 2026
+
+This revision follows a critical review of the manuscript. Three things changed.
+
+In vivo lentiviral vectors were added as a platform. They meet the inclusion rule
+used throughout, a discrete particulate carrier that can be given systemically in
+vivo without ex vivo cell handling, and leaving them out was an error rather than
+a boundary. The query returned 113 haemophilia A records. Thirteen met the
+eligibility criteria and are listed in `data/lentiviral_included.csv`. They run
+from 2003 to 2026 and include correction in mice, large-animal data in dogs and
+normal-range factor VIII activity in non-human primates.
+
+The search strings in `data/fetch_counts.py` and `data/pubmed_counts.csv` were
+wrong. Earlier releases used unfielded terms and a wider indication block, so the
+repository did not reproduce the counts printed in the paper. Both now carry the
+Title/Abstract blocks reported in Supplement S1.1, and the haemophilia query is
+the general query combined with the indication block rather than the platform
+block combined with it.
+
+The claims that rested on absence have been withdrawn or restated. The
+sensitivity probe retrieved a record the primary screen missed, which shows the
+search produces false negatives at an unquantified rate. Counts of zero records
+are the output of this search and are not evidence that no such work exists.
+
+Counts were taken through a PubMed connector on the dates in
+`data/pubmed_counts.csv`. `data/fetch_counts.py` reproduces them from NCBI
+E-utilities wherever that host is reachable.
+
+### Still outstanding
+
+The search remains single-database, single-reviewer and unregistered. A rebuild
+to PRISMA-S standard across at least three databases plus preprints, the trial
+registries beyond ClinicalTrials.gov, a dual-screened sample with an agreement
+statistic, and an economic and health technology assessment search are all still
+to do.

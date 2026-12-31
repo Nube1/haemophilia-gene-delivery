@@ -1,0 +1,13 @@
+document,location,was,now
+supplement,S1.6 response to the December review,"Search is still one database and one registry; no HTA or conference search; Wang not entered","Two databases and a registry platform of twenty registries; HTA searched; Wang verified and entered; protocol drafted; blinded dual-screen sample drawn"
+supplement,S1.8 search-sensitivity probe,"The zero-hit findings reflect the literature rather than the query","No qualifying record identified, subject to a retrieval error of unknown size; the probe itself returned a record the main screen missed"
+supplement,S1.9 trial-registry search,"Only ClinicalTrials.gov was searched","First pass ClinicalTrials.gov; repeated at revision in the WHO ICTRP covering twenty registries"
+supplement,S1.14 lentiviral omission,"The registry search returned four registrations naming lentiviral delivery","All four ClinicalTrials.gov and all five WHO registrations are ex vivo cell therapy or factor IX; no registered in vivo lentiviral trial for haemophilia A"
+supplement,S1.16 economic search,"HTA sources were not searched systematically","NICE and ICER searched; NICE never completed the haemophilia A appraisal; CADTH refused automated access"
+supplement,Outstanding before submission,"Seven items all open","Registry, WFH data and Wang closed; economics partly closed; protocol drafted; dual-screen sample drawn; conference hand-search named as unreachable by query"
+supplement,former S1.4 and Figure S3,"AlphaFold structural confidence annotation and figure","Removed. The section itself stated it supported no inference in the main text, which was reviewer item 20"
+supplement,section numbering,"S1.1 to S1.18 with S1.4 structural","S1.1 to S1.17, renumbered after the removal; cross-references updated in both documents"
+manuscript,Abstract Methods,"Focused scoping review of PubMed and ClinicalTrials.gov","Adds Europe PMC and the WHO ICTRP at revision"
+manuscript,Results cargo filter,"VLPs, EVs and PVNPs return U on every criterion","Extracellular vesicles assessable on loading and animal delivery; U only on systemic FVIII restoration. VLPs and PVNPs unchanged"
+manuscript,Discussion,"four trial registrations in the indication","Registered human activity in the indication, ex vivo; no registered in vivo lentiviral trial"
+manuscript,References,"Version 3.4.2 linking to tree v4.0.0","Version v4.0.0"

@@ -1,0 +1,7 @@
+pmid,platform,reference,retrieved_by_platform_query,retrieved_without_indication_block,note
+38684862,Lentiviral vectors (in vivo),Milani 2024,yes,yes,
+35508619,Lentiviral vectors (in vivo),Milani 2022,yes,yes,
+41608029,Lentiviral vectors (in vivo),Rementer 2026,yes,yes,
+39210734,Lipid nanoparticles,Arjunan 2024,yes,yes,
+40834922,Lipid nanoparticles,Zhao 2025,yes,yes,
+39580078,Extracellular vesicles,Qian 2025,no,yes,fails on the indication block only; framed around haemophilic arthritis

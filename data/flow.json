@@ -1,26 +1,49 @@
 {
- "queries": 7,
- "hit_instances": 370,
- "duplicates": 7,
- "screened": 363,
- "included": 132,
- "excluded": 231,
+ "strand_primary": {
+  "queries": 7,
+  "hit_instances": 370,
+  "duplicates": 7,
+  "screened": 363,
+  "included": 132,
+  "date": "2026-12-29"
+ },
+ "strand_lentiviral": {
+  "queries": 1,
+  "records": 113,
+  "overlap": 26,
+  "new_unique": 87,
+  "included": 13,
+  "date": "2026-12-30"
+ },
+ "strand_peer_review": {
+  "records": 1,
+  "included": 1,
+  "note": "Wang et al. 2024, indexed in neither PubMed nor Europe PMC",
+  "date": "2026-12-31"
+ },
+ "screened": 450,
+ "included": 146,
+ "excluded": 305,
  "by_reason": {
-  "E1": 153,
-  "E2": 35,
-  "E4": 6,
-  "E3": 13,
+  "E1": 161,
   "E1b": 22,
-  "E5": 2
+  "E2": 35,
+  "E3": 13,
+  "E4": 5,
+  "E5": 2,
+  "E6": 67
  },
  "included_by_platform": {
   "AAV": 120,
-  "LNP": 15
+  "LV": 13,
+  "LNP": 15,
+  "EV": 1
  },
  "zero_hit_platforms": [
   "VLP",
   "PVNP",
   "DIP",
   "ISV"
- ]
+ ],
+ "note_overlap": "26 of the 113 lentiviral records were already in the first-pass set; 87 were new. One of the 26, Milani 2022, had been excluded under E4 and is reclassified as included."
 }
