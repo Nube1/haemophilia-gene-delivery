@@ -1,0 +1,8 @@
+database,searched,access_route,outcome,four_zero_platforms,retrieved
+PubMed,yes,open,"primary search; 475 unique records screened across two strands",zero,2026-12-29/30
+Europe PMC,yes,open,"second database; indexes MEDLINE plus preprints, patents, agricultural literature; ~2x records for every non-empty platform",zero,2026-12-31
+Europe PMC (preprints only),yes,open,"75 haemophilia A delivery preprints in total",zero,2026-12-31
+Scopus,yes,"Wits institutional sign-in","deliberately over-broad query without the delivery block returned 9 records, none a delivery study on any of the four platforms",zero,2026-12-31
+Embase,no,"Wits institutional sign-in completed twice","Elsevier returns: your account does not have direct access to Embase. Wits does not hold an Embase subscription",not searched,2026-12-31
+Web of Science,no,"Clarivate account created; institutional entitlement did not attach","free researcher-profile view only; Advanced Search errors; Core Collection returns: you must access via your institution to search documents",not searched,2026-12-31
+WHO ICTRP,yes,open,"aggregates ChiCTR, CTIS, EU-CTR, CTRI, jRCT, ClinicalTrials.gov and 15 others; no nanoparticle trial, no vesicle trial; 5 lentiviral trials, all NCT and all ex vivo",zero,2026-12-31
