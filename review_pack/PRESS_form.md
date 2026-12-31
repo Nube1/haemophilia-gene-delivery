@@ -46,7 +46,11 @@ are sufficient, and add anything they miss.
 1. **No controlled vocabulary in the strategy as run.** Free text only. At
    revision the four zero-count platforms were re-tested with subject headings
    and the zeros held, however the main strategy was never rebuilt on them.
-2. **No truncation or proximity operators** anywhere in the strategy.
+2. **Truncation used inconsistently; no proximity operators anywhere.** The
+   delivery block truncates (`therapeutic*`, and `exosome*` in one platform
+   block), however the platform and indication blocks spell variants out by
+   hand (`"lentiviral vector" OR "lentiviral vectors"`) rather than truncating,
+   so coverage of word endings is uneven across the three blocks.
 3. **Indication block too narrow.** One known-relevant record fails on this
    block alone while passing the platform and delivery blocks. Missing at
    minimum: the disease subject heading, haemophilia without the letter A,
