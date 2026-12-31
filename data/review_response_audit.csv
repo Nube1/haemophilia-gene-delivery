@@ -4,14 +4,14 @@ item,topic,status,where
 3,forecloses redosing contradicts Table 1 code C,closed,Introduction
 4,packaging capacity rhetorical framing,closed,Introduction
 5,Khairetdinova 2026 and Brown 2018 listed but not cited,closed,Introduction
-6,PubMed alone searched,not done,Limitations
-7,"No MeSH, truncation, proximity, filter validation, PRESS",partly - seed-set validation done,"Methods, S1.16"
-8,Registries beyond ClinicalTrials.gov,not done,"Results, Limitations"
+6,PubMed alone searched,partly closed,"Europe PMC added (second database) and Scopus searched via institutional access; Embase and Web of Science not subscribed. data/second_database.csv, data/database_access.csv"
+7,"No MeSH, truncation, proximity, filter validation, PRESS",partly closed,"MeSH test run and seed-set validation done; PRESS peer review still outstanding, and is required by the protocol before any rebuilt search. data/seed_validation.csv"
+8,Registries beyond ClinicalTrials.gov,closed,"WHO ICTRP searched, 20 registries including ChiCTR. In vivo lentiviral has no registered human trial; all five lentiviral trials are ex vivo HSC or factor IX. data/registry_ictrp.csv"
 9,PRISMA-ScR flow in the main text,closed,Figure 2
 10,State the actual workflow dates,open - needs the authors,Methods
-11,Wang PEV-LS@FVIII record,located; cargo unresolved pending full text,"Results, S1.18"
+11,Wang PEV-LS@FVIII record,closed,Record confirmed. OpenAlex abstract establishes deliberate factor VIII loading; now an included record. It is indexed in neither PubMed nor Europe PMC. data/unindexed_records.csv
 12,"Sensitivity probe refutes the zeros, not confirms",closed,"Results, S1.9"
-13,Dual-screen 20-25% with agreement statistic,not done,Limitations
+13,Dual-screen 20-25% with agreement statistic,prepared,"91 of 363 records (25.1%) drawn with a fixed seed. Blinded sheet, sealed key and cohen_kappa.py in data/. Needs a second human screener."
 14,Stated eligibility rule differs from applied rule,closed,Methods
 15,Cargo filter rejects the licensed benchmark,closed by defining it narrowly,"Methods, Table 1, Results"
 16,Score all six or justify the exclusions,closed by justification,Methods
@@ -27,8 +27,10 @@ item,topic,status,where
 26,None identified is not proof of absence belongs in the Abstract,closed,Abstract
 27,~45 of 71 references uncited,closed - 83 references all cited,References
 28,Figure 1 claims uncited,closed,Results
-A,"Rebuild to PRISMA-S across 3+ databases, registries, proceedings, protocol, dual screen",not done,Limitations
+A,"Rebuild to PRISMA-S across 3+ databases, registries, proceedings, protocol, dual screen",protocol written,"Beyond_AAV_Protocol_v1.docx sets out the rebuilt study: five databases, ICTRP, conference supplements, HTA sources, PRESS peer review, seed validation, dual screening. Registration on OSF before any search."
 B,Bring in vivo lentiviral delivery inside the map,closed and expanded,throughout
 C,Reconstruct the cargo filter; U as missing data,closed,"Methods, Table 1"
 D,Search the economic literature or drop cost,closed - search run,"Results, S1.17"
-E,Develop the access argument,partly - WFH Survey data still missing,"Discussion, Table 3"
+E,Develop the access argument,closed,"WFH Annual Global Survey 2025 extracted: 126 countries, 189,511 people with haemophilia A; identified against expected 9% Africa to 82% Europe; 59% of world population in low and lower-middle income countries holds 8% of factor VIII. data/wfh_ags2025.csv"
+F,Health technology assessment sources,closed,"NICE and ICER searched. NICE appraised the haemophilia B gene therapy but its haemophilia A appraisal (ID3806) is still awaiting development with no publication date, so no published NICE estimate exists. CADTH refused automated access. data/hta_sources.csv"
+G,Conference proceedings,closed as far as indexing allows,"PubMed does not index the WFH, ISTH or EAHAD abstract supplements as records, so they are unreachable by search. Hand searching is named as a required component in the protocol. data/conference_search.csv"
